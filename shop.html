@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Price List</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--accent); }
+  </style>
+</head>
+<body>
+  <nav><a href="index.html#projects">Back to portfolio</a></nav>
+
+  <section>
+    <h2>Price list</h2>
+    <table>
+      <thead><tr><th>Shop name</th><th>Item name</th><th>Price (₹)</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Add or edit an item</h2>
+    <form id="item-form">
+      <input id="shop" placeholder="Shop name" required>
+      <input id="item" placeholder="Item name" required>
+      <input id="price" type="number" min="0" step="0.01" placeholder="Price" required>
+      <button type="submit">Save item</button>
+    </form>
+  </section>
+
+  <script>
+    // Sample items: change these to your own
+    let items = [
+      { shop: "Sample Stationery", item: "Notebook", price: 60 },
+      { shop: "Sample Store", item: "Backpack", price: 899 }
+    ];
+    // Load items saved earlier in this browser
+    items = JSON.parse(localStorage.getItem("prices")) || items;
+    let editing = null; // row being edited
+
+    const form = document.getElementById("item-form");
+    const shop = document.getElementById("shop");
+    const item = document.getElementById("item");
+    const price = document.getElementById("price");
+
+    function show() {
+      const rows = document.getElementById("rows");
+      rows.innerHTML = "";
+      items.forEach((entry, i) => {
+        const row = rows.insertRow();
+        [entry.shop, entry.item, entry.price].forEach(value => {
+          row.insertCell().textContent = value; // shows typed text safely
+        });
+        const button = document.createElement("button");
+        button.textContent = "Edit";
+        button.onclick = () => {
+          editing = i;
+          shop.value = entry.shop;
+          item.value = entry.item;
+          price.value = entry.price;
+          shop.focus();
+        };
+        row.insertCell().appendChild(button);
+      });
+    }
+
+    form.onsubmit = event => {
+      event.preventDefault();
+      const entry = { shop: shop.value, item: item.value, price: Number(price.value) };
+      if (editing === null) items.push(entry);
+      else items[editing] = entry;
+      editing = null;
+      localStorage.setItem("prices", JSON.stringify(items));
+      form.reset();
+      show();
+    };
+
+    show();
+  </script>
+</body>
+</html>

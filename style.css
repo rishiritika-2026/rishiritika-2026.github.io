@@ -23,3 +23,6 @@ section { padding-top:56px; }
 article { background:var(--card); padding:20px; border-top:6px solid var(--accent); }
 input, textarea { display:block; width:100%; max-width:480px; margin-bottom:12px; padding:10px; font:inherit; background:var(--card); color:var(--text); border:1px solid var(--text); border-radius:6px; }
 footer { padding-top:56px; }
+.calc { max-width:320px; }
+#screen { text-align:right; font-size:2rem; overflow-x:auto; }
+#keys { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:8px; }

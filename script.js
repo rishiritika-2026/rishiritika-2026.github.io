@@ -1,17 +1,16 @@
-// YOUR DETAILS: edit these
-const EMAIL = "you@example.com";
+const EMAIL = "you@example.com"; // put your email here
+
 const projects = [
-  { title: "My portfolio", type: "website", text: "This site, built with HTML, CSS and JavaScript." },
-  { title: "To-do list (sample)", type: "app", text: "Replace with something you have built." },
-  { title: "Shop page (sample)", type: "website", text: "Replace with another project of yours." }
+  { title: "My portfolio", type: "website", link: "index.html", text: "My first website." },
+  { title: "Shopping page", type: "website", link: "shop.html", text: "A sample shop with a cart." },
+  { title: "Calculator", type: "app", link: "calculator.html", text: "A simple calculator." }
 ];
 
-// Show the projects, optionally filtered by type
 const list = document.getElementById("projects-list");
 function show(type) {
   list.innerHTML = projects
     .filter(p => type === "all" || p.type === type)
-    .map(p => `<article><h3>${p.title}</h3><p>${p.text}</p></article>`)
+    .map(p => `<article><h3><a href="${p.link}">${p.title}</a></h3><p>${p.text}</p></article>`)
     .join("");
 }
 show("all");
@@ -24,14 +23,12 @@ document.querySelectorAll(".filters button").forEach(button => {
   };
 });
 
-// Light / dark switch
 const themeButton = document.getElementById("theme");
 themeButton.onclick = () => {
   const dark = document.documentElement.classList.toggle("dark");
   themeButton.textContent = dark ? "Light mode" : "Dark mode";
 };
 
-// Contact form: opens the visitor's email app with the message filled in
 document.getElementById("form").onsubmit = event => {
   event.preventDefault();
   const name = document.getElementById("name").value;
@@ -39,4 +36,3 @@ document.getElementById("form").onsubmit = event => {
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Hello from " + name)}&body=${encodeURIComponent(message)}`;
 };
 
-document.getElementById("year").textContent = new Date().getFullYear();

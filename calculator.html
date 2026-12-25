@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .calc { max-width: 320px; }
+    #screen { text-align: right; font-size: 2rem; overflow-x: auto; }
+    #keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    #keys button:last-child { grid-column: 1 / -1; } /* wide = button */
+  </style>
+</head>
+<body>
+  <nav><a href="index.html#projects">Back to portfolio</a></nav>
+
+  <section class="calc">
+    <h2>Calculator</h2>
+    <article id="screen">0</article>
+    <div id="keys"></div>
+  </section>
+
+  <script>
+    let current = "0", previous = 0, operator = null, fresh = false;
+
+    function press(key) {
+      if (key === "C") {
+        current = "0"; operator = null; fresh = false;
+      } else if (/\d/.test(key)) {
+        current = fresh || current === "0" || current === "Error" ? key : current + key;
+        fresh = false;
+      } else if (current === "Error") {
+        return;
+      } else if (key === ".") {
+        if (fresh) { current = "0."; fresh = false; }
+        else if (!current.includes(".")) current += ".";
+      } else {
+        if (operator && !fresh) {
+          const a = previous, b = Number(current);
+          const result = operator === "+" ? a + b : operator === "−" ? a - b : operator === "×" ? a * b : a / b;
+          current = Number.isFinite(result) ? String(Number(result.toFixed(10))) : "Error";
+        }
+        operator = key === "=" || current === "Error" ? null : key;
+        previous = Number(current);
+        fresh = true;
+      }
+      document.getElementById("screen").textContent = current;
+    }
+
+    ["7","8","9","÷","4","5","6","×","1","2","3","−","C","0",".","+","="].forEach(key => {
+      const button = document.createElement("button");
+      button.textContent = key;
+      button.onclick = () => press(key);
+      document.getElementById("keys").appendChild(button);
+    });
+  </script>
+</body>
+</html>
