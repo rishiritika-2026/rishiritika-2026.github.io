@@ -1,0 +1,25 @@
+/* COLORS: change these to restyle the whole site */
+:root { --bg:#f2f4f7; --card:#3f84ce; --text:#161e2f; --accent:#2447d8; --on-accent:#ffffff; color-scheme:light; }
+:root.dark { --bg:#101829; --card:#1a2540; --text:#e8edf7; --accent:#ffd23f; --on-accent:#14213d; color-scheme:dark; }
+
+/* LAYOUT AND STYLE */
+* { box-sizing:border-box; margin:0; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font:18px/1.6 'Source Sans 3', sans-serif; }
+nav, section, footer { max-width:900px; margin:auto; padding:20px; }
+nav { display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
+nav a { color:var(--text); }
+nav button { margin-left:auto; }
+h1, h2, h3 { font-family:'Bricolage Grotesque', sans-serif; line-height:1.1; }
+h1 { font-size:clamp(3rem, 11vw, 6.5rem); font-weight:800; color:var(--accent); }
+h2 { font-size:2rem; margin-bottom:16px; }
+section { padding-top:56px; }
+.intro { font-size:1.3rem; }
+.intro p { max-width:36ch; margin:16px 0 24px; }
+.btn, button { font:600 1rem 'Source Sans 3', sans-serif; padding:10px 18px; border:2px solid var(--accent); border-radius:6px; background:transparent; color:var(--text); cursor:pointer; text-decoration:none; }
+.btn, button.active { background:var(--accent); color:var(--on-accent); }
+.filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+#projects-list { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; }
+article { background:var(--card); padding:20px; border-top:6px solid var(--accent); }
+input, textarea { display:block; width:100%; max-width:480px; margin-bottom:12px; padding:10px; font:inherit; background:var(--card); color:var(--text); border:1px solid var(--text); border-radius:6px; }
+footer { padding-top:56px; }

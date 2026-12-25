@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ritika Rishi | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+    <button id="theme">theme</button>
+  </nav>
+
+  <section class="intro">
+    <h1>Ritika Rishi</h1>
+    <p>I’m new to web dev and this is a simple portfolio project.</p>
+    <a class="btn" href="#projects">Projects</a>
+    <a class="btn" href="#achievements">Achievements</a>
+  </section>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>Student at KIIT University | B.Tech CSE | 2nd Year</p>
+    <p><strong>Skills:</strong>Public Speaking | HTML | CSS | Java</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="filters">
+      <button class="active" data-type="all">All</button>
+      <button data-type="website">Websites</button>
+      <button data-type="app">Apps</button>
+    </div>
+    <div id="projects-list"></div>
+  </section>
+<section id="achievements">
+    <h2>Achievements</h2>
+    <div class="filters">
+      <button class="active" data-type="certificates">Certificates</button>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact me</h2>
+    <form id="form">
+      <input id="name" placeholder="Your name" aria-label="Your name" required>
+      <textarea id="message" rows="4" placeholder="Your message" aria-label="Your message" required></textarea>
+      <button type="submit">Open email app</button>
+    </form>
+  </section>
+
+  <footer>Thank you for visiting.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
